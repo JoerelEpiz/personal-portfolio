@@ -48,6 +48,69 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Changed: Shared PDS rules keep the four editable sheets aligned to the CSC document grid. */
+.pds-app { min-height: 100vh; background: #eee; padding: 1rem; color: #111; }
+.pds-tabs { display: flex; width: min(100%, 850px); margin: 0 auto 0.75rem; gap: 3px; }
+.pds-tab-button { flex: 1; border: 1px solid #17365d; background: #fff; color: #17365d; padding: .55rem .35rem; font: 600 13px Arial, sans-serif; }
+.pds-tab-button[aria-selected="true"] { background: #17365d; color: #fff; }
+.pds-document { width: min(100%, 850px); margin: auto; overflow-x: auto; }
+.pds-tab[hidden] { display: none; }
+.pds-controls { display: flex; width: min(100%, 850px); justify-content: flex-end; margin: .75rem auto 0; }
+.pds-print-button { border: 1px solid #17365d; background: #17365d; color: #fff; padding: .65rem 1rem; font: 600 14px Arial, sans-serif; }
+.pds-sheet { box-sizing: border-box; width: 8in; min-height: 12.5in; margin: 0 auto; border: 1px solid #111; background: white; padding: .08in; color: #111; font: 7pt Arial, sans-serif; }
+.pds-page-heading { position: relative; display: flex; min-height: .48in; align-items: center; justify-content: space-between; border-bottom: 1px solid #111; padding: .03in .06in; font: 7pt Arial, sans-serif; }
+.pds-page-heading strong { position: absolute; left: 34%; font-size: 11pt; font-weight: 400; }
+.pds-page-heading span { max-width: 33%; text-align: right; font-size: 6pt; }
+.pds-page-footer { margin-top: .04in; text-align: right; font-size: 6pt; font-style: italic; }
+.pds-section { margin: .04in 0 0; border-block: 1px solid #111; background: #999; padding: .025in .05in; color: #fff; font: italic 700 8pt Arial, sans-serif; }
+.pds-note { margin: .025in .04in; font-size: 6pt; }
+.pds-table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 6pt Arial, sans-serif; }
+.pds-table th, .pds-table td { height: .27in; border: 1px solid #111; padding: .015in .025in; overflow-wrap: anywhere; }
+.pds-table th { background: #e5e5e5; text-align: center; font-weight: 700; }
+.pds-table td { padding: 0; }
+.pds-input { box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: .25in; border: 0; border-radius: 0; outline: 0; padding: .015in .025in; background: #fff; color: #111; font: 7pt Arial, sans-serif; }
+.pds-input:focus { box-shadow: inset 0 0 0 1px #17365d; }
+textarea.pds-input { min-height: .4in; resize: vertical; }
+.pds-add-row { margin: .04in 0; border: 1px solid #555; background: #fff; padding: .025in .1in; font: 11px Arial, sans-serif; }
+.pds-signature { display: grid; grid-template-columns: 17% 46% 12% 25%; min-height: .38in; margin-top: .07in; border: 1px solid #111; text-align: center; align-items: stretch; }
+.pds-signature > * { display: flex; align-items: center; justify-content: center; border-right: 1px solid #111; font-size: 6pt; }
+.pds-signature > :last-child { border-right: 0; }
+.pds-questions th { text-align: left; font-weight: 400; }
+.pds-questions td { padding: .025in; }
+.pds-questions .pds-yesno { width: 1in; text-align: center; white-space: nowrap; }
+.pds-questions .pds-yesno .pds-input { display: inline-block; width: .13in; height: .13in; min-height: .13in; border: 1px solid #111; vertical-align: middle; }
+.pds-declaration { margin: .05in; font-size: 6pt; line-height: 1.2; }
+.pds-certification { display: grid; grid-template-columns: 1.4fr .75fr .75fr .55fr; min-height: 1.15in; border: 1px solid #111; }
+.pds-id-fields { display: flex; flex-direction: column; border-right: 1px solid #111; font-size: 6pt; }
+.pds-id-fields > b, .pds-id-fields label { padding: .025in; border-bottom: 1px solid #111; }
+.pds-id-fields label { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: .05in; }
+.pds-id-fields .pds-input { width: 55%; height: .18in; min-height: .18in; border-bottom: 1px solid #111; }
+.pds-sign-box { display: flex; align-items: center; justify-content: center; border-right: 1px solid #111; padding: .04in; text-align: center; font-size: 6pt; }
+.pds-date-oath { display: grid; grid-template-columns: 20% 55% 25%; min-height: .55in; align-items: stretch; font-size: 6pt; }
+.pds-date-oath label, .pds-date-oath span { display: flex; flex-direction: column; justify-content: center; border: 1px solid #111; padding: .025in; }
+.pds-duties-label { display: block; margin-top: .08in; border: 1px solid #111; padding: .04in; font-size: 6pt; }
+.pds-duties-label .pds-input { height: .8in; }
+
+/* Changed: Print all four sheets in order at native Folio dimensions, one sheet per page. */
+@media print {
+  @page { size: 8.5in 13in; margin: .25in; }
+  html, body { width: 8.5in; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .pds-app { width: 8in; min-height: 0; margin: 0; padding: 0; background: #fff; }
+  .pds-tabs, .pds-controls, .pds-add-row { display: none !important; }
+  .pds-document { width: 8in; max-width: none; margin: 0; overflow: visible; }
+  .pds-tab, .pds-tab[hidden] { display: block !important; break-after: page; page-break-after: always; }
+  .pds-tab:last-child { break-after: auto; page-break-after: auto; }
+  .pds-sheet { width: 8in; min-height: 12.5in; margin: 0; padding: .06in; overflow: visible; border: 0; }
+  .pds-tab > main { width: 8in; min-height: 0; margin: 0; padding: 0; background: #fff; overflow: visible; }
+  .pds-tab > main > div { width: 8in; min-width: 0; max-width: none; min-height: 12.5in; margin: 0; padding: 0; overflow: visible; }
+  .pds-tab > main > div > div { width: 100%; min-width: 0; max-width: none; min-height: 12.5in; margin: 0; padding: 0; overflow: visible; }
+  .pds-sheet #pds-print-sheet { width: 100%; min-width: 0; max-width: none; border: 0; }
+  .pds-sheet .pds-input { color: #111; background: #fff; font-size: 6.5pt; }
+  .pds-table tr, .pds-section, .pds-signature { break-inside: avoid; page-break-inside: avoid; }
+  * { box-shadow: none !important; }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -255,4 +318,10 @@
   * {
     box-shadow: none !important;
   }
+}
+
+/* Changed: Keep the official gray label cells visible after the site's generic print reset. */
+@media print {
+  .pds-sheet .bg-gray-200 { background-color: #e5e5e5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .pds-sheet .bg-\[\#999999\] { background-color: #999 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

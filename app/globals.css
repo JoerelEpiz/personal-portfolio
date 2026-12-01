@@ -1,8 +1,181 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+
+/* Changed: Keep the standalone PDS preview at Folio proportions and gray only its warning copy. */
+.pds-page-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pds-page {
+  box-sizing: border-box;
+  width: min(100%, 8.5in);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 8.5 / 13;
+}
+
+/* Changed: Constrain grid content and wrap long labels and entries within their cells. */
+.pds-page .grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pds-page textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: pre-wrap;
+}
+
+.pds-birth-date-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(1.25rem, 1fr) auto minmax(1.25rem, 1fr) auto minmax(2.1rem, 1.5fr) 1.25rem;
+  align-items: center;
+  gap: 0.125rem;
+  height: 1.25rem;
+  min-width: 0;
+  padding-inline: 0.25rem;
+  font-family: Arial, sans-serif;
+}
+
+.pds-birth-date-segment {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: #111;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.25;
+  outline: none;
+}
+
+.pds-birth-date-segment::placeholder {
+  color: #a3a3a3;
+  opacity: 1;
+}
+
+.pds-birth-date-separator {
+  color: #a3a3a3;
+  font-size: 10px;
+}
+
+.pds-birth-date-calendar {
+  display: flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  color: #737373;
+}
+
+.pds-birth-date-calendar svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.pds-native-date-picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pds-warning-copy {
+  color: #666;
+}
+
+/* Changed: Keep PDS examples subtle, legible, and in the existing Arial field typography. */
+.pds-page textarea::placeholder,
+.pds-app input::placeholder,
+.pds-app textarea::placeholder {
+  color: #a3a3a3;
+  opacity: 1;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* Changed: Print the standalone PDS on exact Folio stock at its browser dimensions. */
+@media print {
+  html:has(.pds-page),
+  body:has(.pds-page) {
+    width: 8.5in !important;
+    height: 13in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .pds-page-stage {
+    width: 8.5in !important;
+    height: 13in !important;
+    min-height: 13in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .pds-page {
+    width: 8.5in !important;
+    height: 13in !important;
+    min-height: 13in !important;
+    max-width: none !important;
+    aspect-ratio: auto;
+    padding: 0.125in !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    break-after: avoid-page;
+  }
+
+  .pds-page,
+  .pds-page * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .pds-warning-copy {
+    color: #666 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Changed: Suppress empty-field prompts in print while retaining entered values. */
+  .pds-page textarea::placeholder,
+  .pds-app input::placeholder,
+  .pds-app textarea::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+
+  .pds-app select:has(option:checked[value=""]) {
+    color: transparent !important;
+  }
+
+  .pds-page-stage > div:first-child {
+    width: 8.5in !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .pds-birth-date-calendar {
+    visibility: hidden;
+  }
+
+  .pds-birth-date-segment::placeholder {
+    color: transparent !important;
+  }
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -48,69 +221,318 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Changed: Shared PDS rules keep the four editable sheets aligned to the CSC document grid. */
-.pds-app { min-height: 100vh; background: #eee; padding: 1rem; color: #111; }
-.pds-tabs { display: flex; width: min(100%, 850px); margin: 0 auto 0.75rem; gap: 3px; }
-.pds-tab-button { flex: 1; border: 1px solid #17365d; background: #fff; color: #17365d; padding: .55rem .35rem; font: 600 13px Arial, sans-serif; }
-.pds-tab-button[aria-selected="true"] { background: #17365d; color: #fff; }
-.pds-document { width: min(100%, 850px); margin: auto; overflow-x: auto; }
-.pds-tab[hidden] { display: none; }
-.pds-controls { display: flex; width: min(100%, 850px); justify-content: flex-end; margin: .75rem auto 0; }
-.pds-print-button { border: 1px solid #17365d; background: #17365d; color: #fff; padding: .65rem 1rem; font: 600 14px Arial, sans-serif; }
-.pds-sheet { box-sizing: border-box; width: 8in; min-height: 12.5in; margin: 0 auto; border: 1px solid #111; background: white; padding: .08in; color: #111; font: 7pt Arial, sans-serif; }
-.pds-page-heading { position: relative; display: flex; min-height: .48in; align-items: center; justify-content: space-between; border-bottom: 1px solid #111; padding: .03in .06in; font: 7pt Arial, sans-serif; }
-.pds-page-heading strong { position: absolute; left: 34%; font-size: 11pt; font-weight: 400; }
-.pds-page-heading span { max-width: 33%; text-align: right; font-size: 6pt; }
-.pds-page-footer { margin-top: .04in; text-align: right; font-size: 6pt; font-style: italic; }
-.pds-section { margin: .04in 0 0; border-block: 1px solid #111; background: #999; padding: .025in .05in; color: #fff; font: italic 700 8pt Arial, sans-serif; }
-.pds-note { margin: .025in .04in; font-size: 6pt; }
-.pds-table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 6pt Arial, sans-serif; }
-.pds-table th, .pds-table td { height: .27in; border: 1px solid #111; padding: .015in .025in; overflow-wrap: anywhere; }
-.pds-table th { background: #e5e5e5; text-align: center; font-weight: 700; }
-.pds-table td { padding: 0; }
-.pds-input { box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: .25in; border: 0; border-radius: 0; outline: 0; padding: .015in .025in; background: #fff; color: #111; font: 7pt Arial, sans-serif; }
-.pds-input:focus { box-shadow: inset 0 0 0 1px #17365d; }
-textarea.pds-input { min-height: .4in; resize: vertical; }
-.pds-add-row { margin: .04in 0; border: 1px solid #555; background: #fff; padding: .025in .1in; font: 11px Arial, sans-serif; }
-.pds-signature { display: grid; grid-template-columns: 17% 46% 12% 25%; min-height: .38in; margin-top: .07in; border: 1px solid #111; text-align: center; align-items: stretch; }
-.pds-signature > * { display: flex; align-items: center; justify-content: center; border-right: 1px solid #111; font-size: 6pt; }
-.pds-signature > :last-child { border-right: 0; }
-.pds-questions th { text-align: left; font-weight: 400; }
-.pds-questions td { padding: .025in; }
-.pds-questions .pds-yesno { width: 1in; text-align: center; white-space: nowrap; }
-.pds-questions .pds-yesno .pds-input { display: inline-block; width: .13in; height: .13in; min-height: .13in; border: 1px solid #111; vertical-align: middle; }
-.pds-declaration { margin: .05in; font-size: 6pt; line-height: 1.2; }
-.pds-certification { display: grid; grid-template-columns: 1.4fr .75fr .75fr .55fr; min-height: 1.15in; border: 1px solid #111; }
-.pds-id-fields { display: flex; flex-direction: column; border-right: 1px solid #111; font-size: 6pt; }
-.pds-id-fields > b, .pds-id-fields label { padding: .025in; border-bottom: 1px solid #111; }
-.pds-id-fields label { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: .05in; }
-.pds-id-fields .pds-input { width: 55%; height: .18in; min-height: .18in; border-bottom: 1px solid #111; }
-.pds-sign-box { display: flex; align-items: center; justify-content: center; border-right: 1px solid #111; padding: .04in; text-align: center; font-size: 6pt; }
-.pds-date-oath { display: grid; grid-template-columns: 20% 55% 25%; min-height: .55in; align-items: stretch; font-size: 6pt; }
-.pds-date-oath label, .pds-date-oath span { display: flex; flex-direction: column; justify-content: center; border: 1px solid #111; padding: .025in; }
-.pds-duties-label { display: block; margin-top: .08in; border: 1px solid #111; padding: .04in; font-size: 6pt; }
-.pds-duties-label .pds-input { height: .8in; }
-
-/* Changed: Print all four sheets in order at native Folio dimensions, one sheet per page. */
-@media print {
-  @page { size: 8.5in 13in; margin: .25in; }
-  html, body { width: 8.5in; margin: 0 !important; padding: 0 !important; background: #fff !important; }
-  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .pds-app { width: 8in; min-height: 0; margin: 0; padding: 0; background: #fff; }
-  .pds-tabs, .pds-controls, .pds-add-row { display: none !important; }
-  .pds-document { width: 8in; max-width: none; margin: 0; overflow: visible; }
-  .pds-tab, .pds-tab[hidden] { display: block !important; break-after: page; page-break-after: always; }
-  .pds-tab:last-child { break-after: auto; page-break-after: auto; }
-  .pds-sheet { width: 8in; min-height: 12.5in; margin: 0; padding: .06in; overflow: visible; border: 0; }
-  .pds-tab > main { width: 8in; min-height: 0; margin: 0; padding: 0; background: #fff; overflow: visible; }
-  .pds-tab > main > div { width: 8in; min-width: 0; max-width: none; min-height: 12.5in; margin: 0; padding: 0; overflow: visible; }
-  .pds-tab > main > div > div { width: 100%; min-width: 0; max-width: none; min-height: 12.5in; margin: 0; padding: 0; overflow: visible; }
-  .pds-sheet #pds-print-sheet { width: 100%; min-width: 0; max-width: none; border: 0; }
-  .pds-sheet .pds-input { color: #111; background: #fff; font-size: 6.5pt; }
-  .pds-table tr, .pds-section, .pds-signature { break-inside: avoid; page-break-inside: avoid; }
-  * { box-shadow: none !important; }
+/* Changed: Shared PDS layout styles for the four editable sheets. */
+.pds-app {
+  min-height: 100vh;
+  background: #eee;
+  padding: 1rem;
+  color: #111;
 }
 
+/* Changed: Standardized font family to Arial across all PDS elements. */
+.pds-app,
+.pds-app * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.pds-tabs {
+  display: flex;
+  width: min(100%, 850px);
+  margin: 0 auto 0.75rem;
+  gap: 3px;
+}
+
+.pds-tab-button {
+  flex: 1;
+  border: 1px solid #17365d;
+  background: #fff;
+  color: #17365d;
+  padding: 0.55rem 0.35rem;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pds-tab-button[aria-selected="true"] {
+  background: #17365d;
+  color: #fff;
+}
+
+.pds-document {
+  width: min(100%, 850px);
+  margin: auto;
+  overflow-x: auto;
+}
+
+.pds-tab[hidden] {
+  display: none;
+}
+
+.pds-controls {
+  display: flex;
+  width: min(100%, 850px);
+  justify-content: flex-end;
+  margin: 0.75rem auto 0;
+}
+
+.pds-print-button {
+  border: 1px solid #17365d;
+  background: #17365d;
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Changed: Shared Folio-sized PDS sheet and inherited Arial typography. */
+.pds-sheet {
+  box-sizing: border-box;
+  width: 8in;
+  min-height: 12.5in;
+  margin: 0 auto;
+  border: 1px solid #111;
+  background: #fff;
+  padding: 0.08in;
+  color: #111;
+  font-size: 7pt;
+}
+
+/* Changed: Header inherits Arial from the PDS parent instead of declaring it again. */
+.pds-page-heading {
+  position: relative;
+  display: flex;
+  min-height: 0.48in;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #111;
+  padding: 0.03in 0.06in;
+  font-size: 7pt;
+}
+
+.pds-page-heading strong {
+  position: absolute;
+  left: 34%;
+  font-size: 11pt;
+  font-weight: 400;
+}
+
+.pds-page-heading span {
+  max-width: 33%;
+  text-align: right;
+  font-size: 6pt;
+}
+
+.pds-page-footer {
+  margin-top: 0.04in;
+  text-align: right;
+  font-size: 6pt;
+  font-style: italic;
+}
+
+/* Changed: Section headers inherit Arial while retaining their original styling. */
+.pds-section {
+  margin: 0.04in 0 0;
+  border-block: 1px solid #111;
+  background: #999;
+  padding: 0.025in 0.05in;
+  color: #fff;
+  font-size: 8pt;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.pds-note {
+  margin: 0.025in 0.04in;
+  font-size: 6pt;
+}
+
+/* Changed: Table font is inherited from the PDS font rule. */
+.pds-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 6pt;
+}
+
+.pds-table th,
+.pds-table td {
+  height: 0.27in;
+  border: 1px solid #111;
+  padding: 0.015in 0.025in;
+  overflow-wrap: anywhere;
+}
+
+.pds-table th {
+  background: #e5e5e5;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pds-table td {
+  padding: 0;
+}
+
+/* Changed: Form inputs inherit Arial rather than repeating the font declaration. */
+.pds-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0.25in;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  padding: 0.015in 0.025in;
+  background: #fff;
+  color: #111;
+  font-size: 7pt;
+}
+
+.pds-input:focus {
+  box-shadow: inset 0 0 0 1px #17365d;
+}
+
+textarea.pds-input {
+  min-height: 0.4in;
+  resize: vertical;
+}
+
+/* Changed: Add-row button inherits the shared PDS font family. */
+.pds-add-row {
+  margin: 0.04in 0;
+  border: 1px solid #555;
+  background: #fff;
+  padding: 0.025in 0.1in;
+  font-size: 11px;
+}
+
+.pds-signature {
+  display: grid;
+  grid-template-columns: 17% 46% 12% 25%;
+  min-height: 0.38in;
+  margin-top: 0.07in;
+  border: 1px solid #111;
+  text-align: center;
+  align-items: stretch;
+}
+
+.pds-signature > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #111;
+  font-size: 6pt;
+}
+
+.pds-signature > :last-child {
+  border-right: 0;
+}
+
+.pds-questions th {
+  text-align: left;
+  font-weight: 400;
+}
+
+.pds-questions td {
+  padding: 0.025in;
+}
+
+.pds-questions .pds-yesno {
+  width: 1in;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pds-questions .pds-yesno .pds-input {
+  display: inline-block;
+  width: 0.13in;
+  height: 0.13in;
+  min-height: 0.13in;
+  border: 1px solid #111;
+  vertical-align: middle;
+}
+
+.pds-declaration {
+  margin: 0.05in;
+  font-size: 6pt;
+  line-height: 1.2;
+}
+
+.pds-certification {
+  display: grid;
+  grid-template-columns: 1.4fr 0.75fr 0.75fr 0.55fr;
+  min-height: 1.15in;
+  border: 1px solid #111;
+}
+
+.pds-id-fields {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #111;
+  font-size: 6pt;
+}
+
+.pds-id-fields > b,
+.pds-id-fields label {
+  padding: 0.025in;
+  border-bottom: 1px solid #111;
+}
+
+.pds-id-fields label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.05in;
+}
+
+.pds-id-fields .pds-input {
+  width: 55%;
+  height: 0.18in;
+  min-height: 0.18in;
+  border-bottom: 1px solid #111;
+}
+
+.pds-sign-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #111;
+  padding: 0.04in;
+  text-align: center;
+  font-size: 6pt;
+}
+
+.pds-date-oath {
+  display: grid;
+  grid-template-columns: 20% 55% 25%;
+  min-height: 0.55in;
+  align-items: stretch;
+  font-size: 6pt;
+}
+
+.pds-date-oath label,
+.pds-date-oath span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #111;
+  padding: 0.025in;
+}
+
+.pds-duties-label {
+  display: block;
+  margin-top: 0.08in;
+  border: 1px solid #111;
+  padding: 0.04in;
+  font-size: 6pt;
+}
+
+.pds-duties-label .pds-input {
+  height: 0.8in;
+}
+
+/* Theme colors for light mode. */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -146,6 +568,7 @@ textarea.pds-input { min-height: .4in; resize: vertical; }
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Theme colors for dark mode. */
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -180,33 +603,38 @@ textarea.pds-input { min-height: .4in; resize: vertical; }
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Global site styles. */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  /* Changed: Keep Satoshi as the default font for the rest of the portfolio. */
   body {
     font-family: var(--font-satoshi), sans-serif;
     background: var(--background);
     color: var(--foreground);
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
   html {
     @apply font-sans;
     scroll-behavior: smooth;
   }
 }
 
+/* Respect users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-
-/* About Journey Timeline */
-
+/* About Journey Timeline animations. */
 @keyframes journeyReveal {
   from {
     opacity: 0;
@@ -239,6 +667,7 @@ textarea.pds-input { min-height: .4in; resize: vertical; }
   animation: journeyImageReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Respect reduced motion for journey animations. */
 @media (prefers-reduced-motion: reduce) {
   .journey-enter,
   .journey-image-enter {
@@ -246,7 +675,7 @@ textarea.pds-input { min-height: .4in; resize: vertical; }
   }
 }
 
-/* Project Marquee */
+/* Project Marquee animation. */
 @keyframes project-scroll {
   from {
     transform: translateX(0);
@@ -261,22 +690,19 @@ textarea.pds-input { min-height: .4in; resize: vertical; }
   animation: project-scroll 35s linear infinite;
 }
 
-.project-marquee:hover .project-marquee-track {
-  animation-play-state: paused;
-}
-
+.project-marquee:hover .project-marquee-track,
 .project-marquee:focus-within .project-marquee-track {
   animation-play-state: paused;
 }
 
+/* Respect reduced motion for marquee animation. */
 @media (prefers-reduced-motion: reduce) {
   .project-marquee-track {
     animation: none;
   }
 }
 
-
-/* Timeline scrollbar */
+/* Timeline scrollbar styling. */
 .scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--muted-foreground) transparent;
@@ -295,33 +721,142 @@ textarea.pds-input { min-height: .4in; resize: vertical; }
   border-radius: 999px;
 }
 
-
+/* Changed: Unified print rules for the four PDS sheets and removed duplicate resets. */
 @media print {
-  /* Prevent fields from appearing black when saving as PDF */
-  textarea,
-  input,
-  select {
-    background-color: white !important;
-    color: black !important;
-    -webkit-appearance: none !important;
+  @page {
+    size: 8.5in 13in;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 8.5in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide screen-only controls. */
+  .pds-tabs,
+  .pds-controls,
+  .pds-add-row {
+    display: none !important;
+  }
+
+  .pds-app {
+    box-sizing: border-box;
+    width: 8.5in;
+    min-height: 0;
+    margin: 0;
+    padding: 0.25in;
+    background: #fff;
+  }
+
+  .pds-document {
+    width: 8in;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+  }
+
+  /* Changed: Print all sheets in order, one sheet per page. */
+  .pds-tab,
+  .pds-tab[hidden] {
+    display: block !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .pds-tab:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .pds-sheet {
+    width: 8in;
+    min-height: 12.5in;
+    margin: 0;
+    padding: 0.06in;
+    overflow: visible;
+    border: 0;
+  }
+
+  .pds-tab > main {
+    width: 8in;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    overflow: visible;
+  }
+
+  .pds-tab > main > div {
+    width: 8in;
+    min-width: 0;
+    max-width: none;
+    min-height: 12.5in;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .pds-tab > main > div > div {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 12.5in;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .pds-sheet #pds-print-sheet {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    border: 0;
+  }
+
+  /* Changed: Keep the four-sheet app fields white without changing standalone PDS typography. */
+  .pds-app textarea,
+  .pds-app input,
+  .pds-app select {
+    color: #111 !important;
+    background: #fff !important;
+    font-size: 6.5pt;
     appearance: none !important;
+    -webkit-appearance: none !important;
     box-shadow: none !important;
   }
 
-  /* Keep the form backgrounds from turning dark */
-  .bg-gray-200,
-  .bg-white {
-    background-color: white !important;
+  /* Prevent table rows, section headings, and signatures from splitting. */
+  .pds-table tr,
+  .pds-section,
+  .pds-signature {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  /* Remove shadows when printing */
+  /* Changed: Preserve official gray cells and section headers when printing. */
+  .pds-sheet .bg-gray-200 {
+    background-color: #e5e5e5 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .pds-sheet .bg-\[\#999999\] {
+    background-color: #999 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Remove shadows from all printed elements. */
   * {
     box-shadow: none !important;
   }
-}
-
-/* Changed: Keep the official gray label cells visible after the site's generic print reset. */
-@media print {
-  .pds-sheet .bg-gray-200 { background-color: #e5e5e5 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .pds-sheet .bg-\[\#999999\] { background-color: #999 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

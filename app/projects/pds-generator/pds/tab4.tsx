@@ -27,21 +27,24 @@ export default function Tab4() {
       <table className="pds-table pds-questions"><tbody>{questions.map((question) => (
         <tr key={question}>
           <th>{question}</th>
-          <td className="pds-yesno">YES <PdsField /> NO <PdsField /></td>
-          <td>Details / ID No.<PdsField /></td>
+          {/* Changed: Prompt both decision fields and their explanation field with clear guidance. */}
+          <td className="pds-yesno">YES <PdsField placeholder="Select Yes or No" /> NO <PdsField placeholder="Select Yes or No" /></td>
+          <td>Details / ID No.<PdsField placeholder="Enter details or ID number" /></td>
         </tr>
       ))}</tbody></table>
       <PdsSection>41. REFERENCES (Person not related by consanguinity or affinity to applicant / appointee)</PdsSection>
       <PdsTable rows={3} widths="29% 41% 30%" headers={["NAME", "OFFICE / RESIDENTIAL ADDRESS", "CONTACT NO. AND / OR EMAIL"]} />
       <PdsSection>42. I DECLARE UNDER OATH</PdsSection>
       <p className="pds-declaration">I declare under oath that I have personally accomplished this Personal Data Sheet, which is a true, correct, and complete statement pursuant to the provisions of pertinent laws, rules, and regulations of the Republic of the Philippines. I authorize the agency head / authorized representative to verify / validate the contents stated herein. I agree that any misrepresentation made in this document and its attachments shall cause the filing of administrative / criminal case/s against me.</p>
+      {/* Changed: Give each certification field a prompt that matches its printed label. */}
       <div className="pds-certification">
-        <div className="pds-id-fields"><b>GOVERNMENT ISSUED ID (Passport, GSIS, SSS, PRC, Driver&apos;s License, etc.)</b><label>Government Issued ID<PdsField /></label><label>ID / License / Passport No.<PdsField /></label><label>Date / Place of Issuance<PdsField /></label></div>
+        <div className="pds-id-fields"><b>GOVERNMENT ISSUED ID (Passport, GSIS, SSS, PRC, Driver&apos;s License, etc.)</b><label>Government Issued ID<PdsField placeholder="e.g. Driver's License" /></label><label>ID / License / Passport No.<PdsField placeholder="Enter ID number" /></label><label>Date / Place of Issuance<PdsField placeholder="MM/DD/YYYY, city" /></label></div>
         <div className="pds-sign-box"><span>PHOTO<br />Passport-sized picture taken within last 6 months<br />4.5 cm × 3.5 cm</span></div>
         <div className="pds-sign-box"><span>Signature<br />(sign inside the box)</span><PdsField /></div>
         <div className="pds-sign-box"><span>Right Thumbmark</span></div>
       </div>
-      <div className="pds-date-oath"><label>Date Accomplished<PdsField /></label><span>SUBSCRIBED AND SWORN before me this __________, affiant exhibiting valid government ID shown above.</span><label>Person Administering Oath<PdsField /></label></div>
+      {/* Changed: Add date and officiant examples to the oath fields. */}
+      <div className="pds-date-oath"><label>Date Accomplished<PdsField placeholder="MM/DD/YYYY" /></label><span>SUBSCRIBED AND SWORN before me this __________, affiant exhibiting valid government ID shown above.</span><label>Person Administering Oath<PdsField placeholder="Enter name" /></label></div>
       <div className="pds-page-footer">CS FORM 212 (Revised 2025), Page 4 of 4</div>
     </article>
   );

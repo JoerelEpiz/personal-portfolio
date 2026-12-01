@@ -17,7 +17,8 @@ export default function PersonalDataSheet() {
     const restoreFields = () => {
       try {
         const saved = JSON.parse(window.localStorage.getItem(draftKey) || "{}");
-        document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-pds-key]").forEach((field) => {
+        // Changed: Restore selects alongside text fields so dropdown values survive sheet changes.
+        document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[data-pds-key]").forEach((field) => {
           if (Object.prototype.hasOwnProperty.call(saved, field.dataset.pdsKey || "")) {
             field.value = saved[field.dataset.pdsKey || ""];
           }
@@ -29,7 +30,8 @@ export default function PersonalDataSheet() {
 
     const persistField = (event: Event) => {
       const field = event.target;
-      if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || !field.dataset.pdsKey) return;
+      // Changed: Persist native dropdown changes through the existing draft store.
+      if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) || !field.dataset.pdsKey) return;
       try {
         const saved = JSON.parse(window.localStorage.getItem(draftKey) || "{}");
         saved[field.dataset.pdsKey] = field.value;
@@ -41,9 +43,11 @@ export default function PersonalDataSheet() {
 
     restoreFields();
     document.addEventListener("input", persistField);
+    document.addEventListener("change", persistField);
     window.addEventListener("pds-restore-fields", restoreFields);
     return () => {
       document.removeEventListener("input", persistField);
+      document.removeEventListener("change", persistField);
       window.removeEventListener("pds-restore-fields", restoreFields);
     };
   }, []);

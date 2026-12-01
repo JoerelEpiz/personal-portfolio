@@ -1,7 +1,6 @@
-
-import Link from "next/link"
-import { ArrowDown, ArrowRight } from "lucide-react"
-import Image from "next/image"
+import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 export function Hero() {
   return (
@@ -10,22 +9,18 @@ export function Hero() {
       className="relative min-h-screen overflow-hidden bg-transparent px-5 text-foreground sm:px-10 lg:h-screen lg:min-h-190"
     >
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col pb-8 lg:block lg:h-full lg:min-h-190 lg:pb-0">
-
         {/* Background Name */}
         <div className="relative z-0 w-full pt-12 text-center sm:pt-16 lg:absolute lg:left-1/2 lg:top-10 lg:-translate-x-1/2 lg:pt-0">
           <h1 className="font-[family-name:var(--font-satoshi)] whitespace-nowrap text-[clamp(2.2rem,12vw,12rem)] leading-[0.85] tracking-tight">
             <span className="font-light text-transparent [-webkit-text-stroke:1.5px_var(--foreground)]">
               JOEREL
             </span>{" "}
-            <span className="font-black tracking-wider">
-              EPIZ
-            </span>
+            <span className="font-black tracking-wider">EPIZ</span>
           </h1>
         </div>
 
         {/* Center Profile Image */}
         <div className="relative z-10 mx-auto -mt-8 h-[45svh] min-h-75 max-h-120 w-full max-w-130 shrink-0 sm:-mt-12 sm:h-[50svh]  md:-mt-1 md:h-[55svh] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[95%] lg:max-h-none lg:-translate-x-1/2">
-
           <Image
             src="/images/joepiz.png"
             alt="Joerel Epiz"
@@ -34,12 +29,10 @@ export function Hero() {
             sizes="(max-width: 768px) 100vw, 520px"
             className="object-contain object-bottom -translate-y-3 sm:-translate-y-16 lg:-translate-y-35"
           />
-
         </div>
 
         {/* Left: Introduction */}
         <div className="relative z-20 mx-auto mt-4 w-full max-w-md space-y-4 sm:mt-6 lg:absolute lg:bottom-40 lg:left-2 lg:mx-0 lg:mt-0 lg:w-[65%] lg:max-w-77.5">
-
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-primary" />
 
@@ -54,8 +47,11 @@ export function Hero() {
             </h2>
 
             <p className="text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7">
-              Police Officer by Day. Developer by Passion. <br/>
-              By day, I serve as a police officer. By evening, I turn to code — learning new technologies, building projects, and sharpening my skills one line at a time. I believe growth never stops, and every day is another opportunity to become better than yesterday.
+              Police Officer by Day. Developer by Passion. <br />
+              By day, I serve as a police officer. By evening, I turn to code —
+              learning new technologies, building projects, and sharpening my
+              skills one line at a time. I believe growth never stops, and every
+              day is another opportunity to become better than yesterday.
             </p>
           </div>
 
@@ -80,7 +76,6 @@ export function Hero() {
 
         {/* Social Links */}
         <div className="relative z-20 mt-8 flex items-center justify-center gap-3 lg:absolute lg:bottom-40 lg:right-2 lg:mt-0 lg:flex-col lg:items-end">
-
           <Link
             href="https://github.com/JoerelEpiz"
             target="_blank"
@@ -98,7 +93,6 @@ export function Hero() {
           >
             LinkedIn ↗
           </Link>
-
         </div>
 
         {/* Scroll Indicator - Desktop */}
@@ -109,8 +103,7 @@ export function Hero() {
           Scroll to explore
           <ArrowDown className="size-4 animate-bounce" />
         </Link>
-
       </div>
     </section>
-  )
+  );
 }

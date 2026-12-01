@@ -1,7 +1,6 @@
-
-import Image from "next/image"
-import Link from "next/link"
-import { ShieldCheck } from "lucide-react"
+import Image from "next/image";
+import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 
 const projects = [
   {
@@ -21,17 +20,18 @@ const projects = [
       "A web application for generating and managing personal data sheets.",
     category: "Web Application",
     year: "2026",
-    href: "/projects/pds-generator",
+    /* href: "/projects/pds-generator", */
+    href: "/projects/pds",
     image: "/images/projects/pds-generator.png",
   },
-]
+];
 
 function ProjectCard({
   project,
   isDuplicate,
 }: {
-  project: (typeof projects)[number]
-  isDuplicate: boolean
+  project: (typeof projects)[number];
+  isDuplicate: boolean;
 }) {
   const card = (
     <article className="project-card group relative w-[320px] shrink-0 sm:w-[420px]">
@@ -48,14 +48,14 @@ function ProjectCard({
         ) : (
           <div className="flex size-full flex-col items-center justify-center gap-3 bg-neutral-100 text-neutral-700">
             <ShieldCheck size={48} strokeWidth={1.4} aria-hidden="true" />
-            <span className="text-xs font-bold tracking-[0.18em]">PRO-8 DIRECTORY</span>
+            <span className="text-xs font-bold tracking-[0.18em]">
+              PRO-8 DIRECTORY
+            </span>
           </div>
         )}
 
         {/* Cinematic overlay */}
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-primary/15 via-transparent to-black/10 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
-        />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/15 via-transparent to-black/10 opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
 
         {/* Project number */}
         <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
@@ -89,9 +89,9 @@ function ProjectCard({
         </span>
       </div>
     </article>
-  )
+  );
 
-  if (!project.href) return card
+  if (!project.href) return card;
 
   return (
     <Link
@@ -102,14 +102,14 @@ function ProjectCard({
     >
       {card}
     </Link>
-  )
+  );
 }
 
 export function ProjectMarquee() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-20 overflow-hidden py-8 sm:py-10"
     >
       {/* Ambient background */}
       <div className="pointer-events-none absolute -left-40 top-1/4 size-[400px] rounded-full bg-primary/[0.06] blur-[120px]" />
@@ -119,22 +119,14 @@ export function ProjectMarquee() {
         {/* Section header */}
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              <span className="size-2 rounded-full bg-primary" />
-              A selection of my work
-            </p>
-
             <h2 className="text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[0.95] tracking-tighter">
               Selected
-              <span className="ml-3 text-muted-foreground/50">
-                Works.
-              </span>
+              <span className="ml-3 text-muted-foreground/50">Works.</span>
             </h2>
 
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Ideas transformed into digital experiences.
-              A collection of things I have built, explored,
-              and continue to improve.
+              Ideas transformed into digital experiences. A collection of things
+              I have built, explored, and continue to improve.
             </p>
           </div>
 
@@ -199,5 +191,5 @@ export function ProjectMarquee() {
         </a>
       </div>
     </section>
-  )
+  );
 }

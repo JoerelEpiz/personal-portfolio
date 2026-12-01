@@ -1,12 +1,11 @@
+"use client";
 
-"use client"
-
-import { useState } from "react"
-import Image from "next/image"
-import { journeyData, type JourneyItem } from "./journey-data"
+import { useState } from "react";
+import Image from "next/image";
+import { journeyData, type JourneyItem } from "./journey-data";
 
 function JourneyPhoto({ journey }: { journey: JourneyItem }) {
-  const [hasError, setHasError] = useState(false)
+  const [hasError, setHasError] = useState(false);
 
   return (
     <div className="relative aspect-4/5 max-h-150 w-full overflow-hidden rounded-t-[28px] bg-muted">
@@ -29,33 +28,28 @@ function JourneyPhoto({ journey }: { journey: JourneyItem }) {
         />
       )}
     </div>
-  )
+  );
 }
 
 export function About() {
-  const [activeId, setActiveId] = useState(
-    journeyData[0]?.id ?? ""
-  )
+  const [activeId, setActiveId] = useState(journeyData[0]?.id ?? "");
 
   const activeJourney =
-    journeyData.find((item) => item.id === activeId) ??
-    journeyData[0]
+    journeyData.find((item) => item.id === activeId) ?? journeyData[0];
 
-  if (!activeJourney) return null
+  if (!activeJourney) return null;
 
   return (
     <section
       id="about"
-      className="relative min-h-screen scroll-mt-20 py-16 sm:py-20"
+      className="relative min-h-screen scroll-mt-20 py-8 sm:py-10"
     >
       <div className="mx-auto max-w-[1800px] px-6 sm:px-8 lg:px-10">
-
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[0.95] tracking-tighter">
-              My life{" "}
-              <span className="text-muted-foreground/50">journey.</span>
+              My life <span className="text-muted-foreground/50">journey.</span>
             </h2>
             <p className="mt-5 text-sm uppercase tracking-wide text-muted-foreground sm:text-lg">
               A story of experience, growth & continuous learning.
@@ -68,7 +62,6 @@ export function About() {
 
         {/* Timeline */}
         <div className="mt-10 grid grid-cols-12 gap-5 lg:gap-7">
-
           {/* Year Navigation: Scrollable */}
           <aside className="col-span-2 hidden lg:block">
             <div className="sticky top-28">
@@ -76,9 +69,9 @@ export function About() {
                 Year
               </p>
 
-              <nav className="flex max-h-[65vh] flex-col items-start gap-5 overflow-y-auto overscroll-contain pr-3 pb-4 scrollbar-thin">
+              <nav className="flex max-h-[95vh] flex-col items-start gap-5 overflow-y-auto overscroll-contain pr-3 pb-4 scrollbar-thin">
                 {journeyData.map((item) => {
-                  const isActive = activeId === item.id
+                  const isActive = activeId === item.id;
 
                   return (
                     <button
@@ -102,19 +95,15 @@ export function About() {
 
                       {item.year}
                     </button>
-                  )
+                  );
                 })}
               </nav>
             </div>
           </aside>
 
-
           {/* Story */}
           <div className="col-span-12 lg:col-span-5">
-            <div
-              key={activeJourney.id}
-              className="journey-enter"
-            >
+            <div key={activeJourney.id} className="journey-enter">
               <p className="mb-5 text-sm uppercase tracking-wide text-muted-foreground">
                 The story
               </p>
@@ -145,7 +134,7 @@ export function About() {
             {/* Mobile / Tablet Year Selector */}
             <div className="mt-8 flex gap-5 overflow-x-auto border-t border-border/70 pt-5 pb-2 lg:hidden">
               {journeyData.map((item) => {
-                const isActive = activeId === item.id
+                const isActive = activeId === item.id;
 
                 return (
                   <button
@@ -161,14 +150,17 @@ export function About() {
                   >
                     {item.year}
                   </button>
-                )
+                );
               })}
             </div>
           </div>
 
           {/* Photograph */}
           <div className="col-span-12 lg:col-span-5">
-            <div key={`image-${activeJourney.id}`} className="journey-image-enter">
+            <div
+              key={`image-${activeJourney.id}`}
+              className="journey-image-enter"
+            >
               <JourneyPhoto journey={activeJourney} />
             </div>
 
@@ -179,9 +171,8 @@ export function About() {
               {activeJourney.caption}
             </p>
           </div>
-
         </div>
       </div>
     </section>
-  )
+  );
 }
